@@ -1,0 +1,21 @@
+{
+  "appId": 1012,
+  "txId": "27CJFV3GPYCAWDTUA6JU2USGNKNCBLXNBUB53MBAQULCRN4CXXAA",
+  "creator": "AMCSMJIQ6ZSN56RU7QAMOREVHNP5AIEVDVIQPSJZKIPY444GX6OU2BJO54",
+  "network": "local",
+  "endpoint": "http://localhost:4001",
+  "deployedAt": "2025-09-11T17:27:47.742Z",
+  "explorerUrl": "http://localhost:4001/v2/applications/1012",
+  "contractType": "advanced-depin-fund-locking",
+  "features": [
+    "staking",
+    "escrow",
+    "slashing",
+    "reputation",
+    "automated-payouts",
+    "emergency-pause"
+  ],
+  "minimumStake": "1000000 microALGO (1 ALGO)",
+  "platformFee": "5%",
+  "escrowTimeout": "3600 seconds (1 hour)"
+}
