@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DePIN Hotspot Operator Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="algorand_sdk.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chart-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .control-group input,
+        .control-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .control-group input:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .button.secondary {
+            background: #6c757d;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-online { background: #28a745; }
+        .status-offline { background: #dc3545; }
+        .status-warning { background: #ffc107; }
+
+        .recent-activity {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .activity-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-time {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            background: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 DePIN Hotspot Dashboard</h1>
+            <p>Decentralized Physical Infrastructure Network</p>
+            <div style="margin-top: 15px;">
+                <span class="status-indicator status-online"></span>
+                <span>Hotspot Status: <strong id="hotspot-status">Online</strong></span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="total-earnings">0.000</div>
+                <div class="stat-label">Total Earnings (ALGO)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="data-served">0</div>
+                <div class="stat-label">Data Served (MB)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="active-sessions">0</div>
+                <div class="stat-label">Active Sessions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="reputation-score">100</div>
+                <div class="stat-label">Reputation Score</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3 style="margin-bottom: 20px;">Earnings Over Time</h3>
+            <canvas id="earnings-chart" height="100"></canvas>
+        </div>
+
+        <div class="controls">
+            <h3 style="margin-bottom: 20px;">Hotspot Configuration</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div>
+                    <div class="control-group">
+                        <label for="operator-wallet">Operator Wallet Address</label>
+                        <input type="text" id="operator-wallet" placeholder="Enter your Algorand wallet address">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="price-per-mb">Price per MB (ALGO)</label>
+                        <input type="number" id="price-per-mb" step="0.001" value="0.001">
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="control-group">
+                        <label for="app-id">Smart Contract App ID</label>
+                        <input type="number" id="app-id" placeholder="Enter deployed app ID">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="hotspot-name">Hotspot Name</label>
+                        <input type="text" id="hotspot-name" placeholder="My DePIN Hotspot">
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap;">
+                <button class="button" onclick="connectWallet()">Connect Wallet</button>
+                <button class="button" onclick="updateConfiguration()">Save Configuration</button>
+                <button class="button" onclick="claimRewards()">Claim Rewards</button>
+                <button class="button secondary" onclick="refreshStats()">Refresh Stats</button>
+            </div>
+        </div>
+
+        <div class="recent-activity">
+            <h3 style="margin-bottom: 20px;">Recent Activity</h3>
+            <div id="activity-log">
+                <div class="activity-item">
+                    <div class="activity-details">
+                        <strong>Hotspot Started</strong><br>
+                        <small>System initialization completed successfully</small>
+                    </div>
+                    <div class="activity-time">Just now</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Global variables
+        let sdk = null;
+        let earningsChart = null;
+        let connectedWallet = null;
+        let activityLog = [];
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', async function() {
+            initializeChart();
+            loadSavedConfiguration();
+            startPeriodicUpdates();
+            
+            // Try to initialize AlgoSigner if available
+            try {
+                sdk = await AlgorandHotspotSDK.initializeAlgoSigner();
+                logActivity('SDK Initialized', 'AlgoSigner connection established');
+            } catch (error) {
+                logActivity('SDK Error', 'AlgoSigner not available: ' + error.message);
+            }
+        });
+
+        // Initialize earnings chart
+        function initializeChart() {
+            const ctx = document.getElementById('earnings-chart').getContext('2d');
+            earningsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Earnings (ALGO)',
+                        data: [],
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'ALGO'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Time'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Connect AlgoSigner wallet
+        async function connectWallet() {
+            try {
+                if (!sdk) {
+                    sdk = await AlgorandHotspotSDK.initializeAlgoSigner();
+                }
+
+                const accounts = await AlgoSigner.accounts({
+                    ledger: 'TestNet'
+                });
+
+                if (accounts.length > 0) {
+                    connectedWallet = accounts[0].address;
+                    document.getElementById('operator-wallet').value = connectedWallet;
+                    showToast('Wallet connected successfully!');
+                    logActivity('Wallet Connected', `Connected to ${connectedWallet.substring(0, 8)}...`);
+                } else {
+                    showToast('No accounts found in wallet', 'error');
+                }
+            } catch (error) {
+                showToast('Failed to connect wallet: ' + error.message, 'error');
+            }
+        }
+
+        // Update configuration
+        function updateConfiguration() {
+            const config = {
+                operatorWallet: document.getElementById('operator-wallet').value,
+                pricePerMB: parseFloat(document.getElementById('price-per-mb').value),
+                appId: parseInt(document.getElementById('app-id').value),
+                hotspotName: document.getElementById('hotspot-name').value
+            };
+
+            // Save to localStorage
+            localStorage.setItem('hotspot-config', JSON.stringify(config));
+
+            // Update SDK app ID if provided
+            if (sdk && config.appId) {
+                sdk.setAppId(config.appId);
+            }
+
+            showToast('Configuration saved successfully!');
+            logActivity('Configuration Updated', 'Hotspot settings saved');
+        }
+
+        // Load saved configuration
+        function loadSavedConfiguration() {
+            const saved = localStorage.getItem('hotspot-config');
+            if (saved) {
+                const config = JSON.parse(saved);
+                document.getElementById('operator-wallet').value = config.operatorWallet || '';
+                document.getElementById('price-per-mb').value = config.pricePerMB || 0.001;
+                document.getElementById('app-id').value = config.appId || '';
+                document.getElementById('hotspot-name').value = config.hotspotName || '';
+                
+                if (sdk && config.appId) {
+                    sdk.setAppId(config.appId);
+                }
+            }
+        }
+
+        // Claim rewards from smart contract
+        async function claimRewards() {
+            if (!sdk || !connectedWallet) {
+                showToast('Please connect your wallet first', 'error');
+                return;
+            }
+
+            try {
+                const appId = parseInt(document.getElementById('app-id').value);
+                if (!appId) {
+                    showToast('Please set the App ID first', 'error');
+                    return;
+                }
+
+                sdk.setAppId(appId);
+                const result = await sdk.claimRewards(connectedWallet);
+
+                if (result.success) {
+                    showToast('Rewards claimed successfully!');
+                    logActivity('Rewards Claimed', `Transaction ID: ${result.txId.substring(0, 8)}...`);
+                    refreshStats();
+                } else {
+                    showToast('Failed to claim rewards: ' + result.error, 'error');
+                }
+            } catch (error) {
+                showToast('Error claiming rewards: ' + error.message, 'error');
+            }
+        }
+
+        // Refresh statistics
+        async function refreshStats() {
+            try {
+                // Fetch from ESP32
+                const response = await fetch('/status');
+                if (response.ok) {
+                    const stats = await response.json();
+                    updateStatsDisplay(stats);
+                }
+
+                // Fetch from smart contract if available
+                if (sdk && document.getElementById('app-id').value) {
+                    const appId = parseInt(document.getElementById('app-id').value);
+                    sdk.setAppId(appId);
+                    const contractStats = await sdk.getHotspotStats();
+                    
+                    if (contractStats.success) {
+                        updateContractStats(contractStats.stats);
+                    }
+                }
+
+                logActivity('Stats Refreshed', 'Updated all statistics');
+            } catch (error) {
+                console.error('Error refreshing stats:', error);
+                logActivity('Stats Error', 'Failed to refresh statistics');
+            }
+        }
+
+        // Update stats display
+        function updateStatsDisplay(stats) {
+            document.getElementById('total-earnings').textContent = 
+                (stats.total_earnings / 1000000).toFixed(3);
+            document.getElementById('active-sessions').textContent = stats.connected_clients || 0;
+            document.getElementById('hotspot-status').textContent = 
+                stats.connected_clients > 0 ? 'Active' : 'Standby';
+
+            // Update chart
+            const now = new Date().toLocaleTimeString();
+            const earnings = stats.total_earnings / 1000000;
+            
+            earningsChart.data.labels.push(now);
+            earningsChart.data.datasets[0].data.push(earnings);
+            
+            // Keep only last 20 data points
+            if (earningsChart.data.labels.length > 20) {
+                earningsChart.data.labels.shift();
+                earningsChart.data.datasets[0].data.shift();
+            }
+            
+            earningsChart.update();
+        }
+
+        // Update contract stats
+        function updateContractStats(stats) {
+            if (stats.total_data_served) {
+                document.getElementById('data-served').textContent = stats.total_data_served;
+            }
+            if (stats.hotspot_reputation) {
+                document.getElementById('reputation-score').textContent = stats.hotspot_reputation;
+            }
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Log activity
+        function logActivity(title, description) {
+            const activity = {
+                title: title,
+                description: description,
+                timestamp: new Date()
+            };
+            
+            activityLog.unshift(activity);
+            
+            // Keep only last 10 activities
+            if (activityLog.length > 10) {
+                activityLog = activityLog.slice(0, 10);
+            }
+            
+            updateActivityDisplay();
+        }
+
+        // Update activity display
+        function updateActivityDisplay() {
+            const container = document.getElementById('activity-log');
+            container.innerHTML = '';
+            
+            activityLog.forEach(activity => {
+                const item = document.createElement('div');
+                item.className = 'activity-item';
+                item.innerHTML = `
+                    <div class="activity-details">
+                        <strong>${activity.title}</strong><br>
+                        <small>${activity.description}</small>
+                    </div>
+                    <div class="activity-time">${activity.timestamp.toLocaleTimeString()}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Start periodic updates
+        function startPeriodicUpdates() {
+            // Refresh stats every 30 seconds
+            setInterval(refreshStats, 30000);
+            
+            // Initial refresh after 2 seconds
+            setTimeout(refreshStats, 2000);
+        }
+
+        // Report usage to blockchain (called from ESP32)
+        async function reportUsageToBlockchain(dataServed, uptime) {
+            if (!sdk || !connectedWallet) {
+                return;
+            }
+
+            try {
+                const result = await sdk.reportUsage(connectedWallet, dataServed, uptime);
+                if (result.success) {
+                    logActivity('Usage Reported', `${dataServed}MB served, ${uptime}% uptime`);
+                }
+            } catch (error) {
+                console.error('Error reporting usage:', error);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "timestamp": "2025-09-11T12:19:48.131Z",
+  "appId": 745668928,
+  "testDevice": "U7QIETRVPRNR5JRAYEM7AP5MH3EMICPNTIH2LFBZRZYZCUAP5E4OVLYENY",
+  "results": [
+    {
+      "function": "OPT-IN",
+      "txId": "XUYUWL4ZKJDC62BSQPL7TYFELQDTACFNS7ME52KDDXYYQ2Q5JQCA",
+      "success": true,
+      "verifyUrl": "https://testnet-api.algonode.cloud/v2/transactions/XUYUWL4ZKJDC62BSQPL7TYFELQDTACFNS7ME52KDDXYYQ2Q5JQCA"
+    },
+    {
+      "function": "REGISTER",
+      "txId": "SGG75RG4UOJIG26FWJ6B4OMC56AM7M46QPYGH7JJSFZ7T3HNP6UA",
+      "success": true,
+      "verifyUrl": "https://testnet-api.algonode.cloud/v2/transactions/SGG75RG4UOJIG26FWJ6B4OMC56AM7M46QPYGH7JJSFZ7T3HNP6UA"
+    },
+    {
+      "function": "TRACK_REVENUE",
+      "txId": "35NMF7RRVRWZEEO3SX3467A3TTEY6DH7FPS6RW5ET3FR62W7XX4A",
+      "success": true,
+      "verifyUrl": "https://testnet-api.algonode.cloud/v2/transactions/35NMF7RRVRWZEEO3SX3467A3TTEY6DH7FPS6RW5ET3FR62W7XX4A",
+      "data": {
+        "revenue": "0.075 ALGO",
+        "sessions": 3,
+        "dataMB": 512
+      }
+    },
+    {
+      "function": "CLOSE-OUT",
+      "txId": "BZUKSYEYB7MWRF5XD4O5YHDJALDUG3MHBWETJMSRTTWY55CVS2RQ",
+      "success": true,
+      "verifyUrl": "https://testnet-api.algonode.cloud/v2/transactions/BZUKSYEYB7MWRF5XD4O5YHDJALDUG3MHBWETJMSRTTWY55CVS2RQ"
+    }
+  ],
+  "allFunctionsWorking": true
+}

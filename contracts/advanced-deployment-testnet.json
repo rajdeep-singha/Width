@@ -1,0 +1,21 @@
+{
+  "appId": 745681711,
+  "txId": "NEEFNK6STLLW3P3Z7SFKYGWLBRUC7YOGRHPWJVJGQFFDQRUSHXWA",
+  "creator": "X5SUQUI4Y5FTHQ6WNEWD2L44SNEBGI2KCZJRG35KI7MZZ23LSZNJ7Q5HQQ",
+  "network": "testnet",
+  "endpoint": "https://testnet-api.algonode.cloud",
+  "deployedAt": "2025-09-11T17:27:34.399Z",
+  "explorerUrl": "https://testnet.algoexplorer.io/application/745681711",
+  "contractType": "advanced-depin-fund-locking",
+  "features": [
+    "staking",
+    "escrow",
+    "slashing",
+    "reputation",
+    "automated-payouts",
+    "emergency-pause"
+  ],
+  "minimumStake": "1000000 microALGO (1 ALGO)",
+  "platformFee": "5%",
+  "escrowTimeout": "3600 seconds (1 hour)"
+}
