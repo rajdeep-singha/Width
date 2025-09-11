@@ -1,8 +1,0 @@
-{
-  "appId": 1002,
-  "txId": "R4ORTTD45BAUGGKQLG6VDTYICEW6ATRER6C5LAH6LWCEH35SA5SQ",
-  "creator": "AMCSMJIQ6ZSN56RU7QAMOREVHNP5AIEVDVIQPSJZKIPY444GX6OU2BJO54",
-  "network": "local",
-  "endpoint": "http://localhost:4001",
-  "deployedAt": "2025-09-11T13:59:27.509Z"
-}
