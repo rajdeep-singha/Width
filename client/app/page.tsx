@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
+import {PeraWalletConnect} from "@perawallet/connect";
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -31,6 +32,7 @@ declare global {
 }
 
 export default function StackFiLanding() {
+  
   const [isVisible, setIsVisible] = useState(false)
   const [activeStep, setActiveStep] = useState(0)
   const [walletConnected, setWalletConnected] = useState(false)
@@ -53,36 +55,59 @@ export default function StackFiLanding() {
     { id: 3, x: 60, y: 20, delay: 2000 },
     { id: 4, x: 30, y: 70, delay: 1500 },
   ])
-
-  const connectLeatherWallet = async () => {
-    if (!window.LeatherProvider) {
-      window.open("https://leather.io/install-extension", "_blank")
-      return
-    }
-
-    setIsConnecting(true)
+  const peraWallet = new PeraWalletConnect()
+  const connectAlgorandWallet = async () => {
     try {
-      const response = await window.LeatherProvider.request("getAddresses")
-      if (response?.result?.addresses?.length > 0) {
-        const address = response.result.addresses[0].address
-        setWalletAddress(address)
-        setWalletConnected(true)
-        console.log("[v0] Leather wallet connected:", address)
+      // ✅ Try to reconnect first
+      const existingAccounts = await peraWallet.reconnectSession();
+      if (existingAccounts.length > 0) {
+        setWalletAddress(existingAccounts[0]);
+        setWalletConnected(true);
+        return; // don't call connect again
       }
-    } catch (error) {
-      console.error("[v0] Failed to connect Leather wallet:", error)
-      window.open("https://leather.io/", "_blank")
-    } finally {
-      setIsConnecting(false)
+  
+      // 🚀 Fresh connect
+      const accounts = await peraWallet.connect();
+      peraWallet.connector?.on("disconnect", disconnectWallet);
+  
+      if (accounts.length > 0) {
+        setWalletAddress(accounts[0]);
+        setWalletConnected(true);
+      }
+    } catch (err) {
+      console.error("Wallet connect error:", err);
     }
-  }
+  };
+  
+  const disconnectWallet = async () => {
+    try {
+      await peraWallet.disconnect(); // ✅ clear session on Pera side
+    } catch (err) {
+      console.error("Error disconnecting:", err);
+    }
+  
+    setWalletConnected(false);
+    setWalletAddress("");
+    setShowDeviceConnection(false);
+    setDeviceConnected(false);
+  };
+  
+  // const connectAlgorandWallet = async () => {
+  //   try {
+  //     const accounts = await peraWallet.connect();
+  //     peraWallet.connector?.on("disconnect", handleDisconnect);
+  //     setAccount(accounts[0]); // first account
+  //   } catch (err) {
+  //     console.error("Wallet connect error:", err);
+  //   }
+  // };
 
-  const disconnectWallet = () => {
-    setWalletConnected(false)
-    setWalletAddress("")
-    setShowDeviceConnection(false)
-    setDeviceConnected(false)
-  }
+  // const disconnectWallet = () => {
+  //   setWalletConnected(false)
+  //   setWalletAddress("")
+  //   setShowDeviceConnection(false)
+  //   setDeviceConnected(false)
+  // }
 
   const startDeviceConnection = useCallback(() => {
     console.log("[v0] Starting device connection flow")
@@ -441,7 +466,7 @@ export default function StackFiLanding() {
             </div>
           ) : (
             <Button
-              onClick={connectLeatherWallet}
+              onClick={connectAlgorandWallet}
               disabled={isConnecting}
               className="animate-pulse-glow hover:scale-105 transition-transform"
             >
@@ -494,7 +519,7 @@ export default function StackFiLanding() {
               ) : (
                 <Button
                   size="lg"
-                  onClick={connectLeatherWallet}
+                  onClick={connectAlgorandWallet}
                   disabled={isConnecting}
                   className="text-lg px-8 py-6 animate-pulse-glow hover:scale-105 transition-transform"
                 >
@@ -747,7 +772,7 @@ export default function StackFiLanding() {
             ) : (
               <Button
                 size="lg"
-                onClick={connectLeatherWallet}
+                onClick={connectAlgorandWallet}
                 disabled={isConnecting}
                 className="text-lg px-8 py-6 animate-pulse-glow hover:scale-105 transition-transform"
               >
