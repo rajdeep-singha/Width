@@ -115,7 +115,6 @@ Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
   <li><strong>Blockchain:</strong> Algorand (AVM Smart Contracts)</li>
   <li><strong>Frontend:</strong> React.js / Next.js</li>
   <li><strong>Backend:</strong> Node.js, Express</li>
-  <li><strong>Database:</strong> PostgreSQL / MySQL</li>
   <li><strong>Infra:</strong> PM-WANI routers, ISP integrations</li>
 </ul>
 
