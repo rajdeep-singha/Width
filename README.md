@@ -97,6 +97,8 @@ Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
 <hr />
 
 <h2>⚖️ Legal & Compliance</h2>
+<img width="989" height="874" alt="image" src="https://github.com/user-attachments/assets/da76c157-3ef9-4e54-9efc-fc22cdcf0e4a" />
+
 <ul>
   <li><strong>Telecom:</strong> Aligned with PM-WANI (no license needed for PDOs in India).</li>
   <li><strong>KYC:</strong> Buyers & sellers must complete Aadhaar/DigiLocker verification.</li>
