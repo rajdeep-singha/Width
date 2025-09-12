@@ -73,9 +73,9 @@ Traditional ISPs are <strong>centralized, expensive, and inflexible</strong>.
 Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
 </p>
 <ul>
-  <li><strong>Seller:</strong> 0.2 ALGO (passive earnings)</li>
-  <li><strong>ISP:</strong> 0.1 ALGO (partnership share)</li>
-  <li><strong>Platform:</strong> 0.7 ALGO (commission & growth)</li>
+  <li><strong>Seller:</strong> 97.5% (passive earnings)</li>
+  <li><strong>ISP:</strong> 1% (partnership share)</li>
+  <li><strong>Platform:</strong> 1.5% ALGO (commission & growth)</li>
 </ul>
 
 <p><strong>Revenue Streams</strong></p>
