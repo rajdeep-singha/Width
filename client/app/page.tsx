@@ -1,10 +1,11 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef, useMemo } from "react"
 import {PeraWalletConnect} from "@perawallet/connect";
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import dynamic from "next/dynamic";
 import {
   Wifi,
   Bitcoin,
@@ -21,6 +22,8 @@ import {
   Router,
   CheckCircle,
   X,
+  Sun,
+  Moon,
 } from "lucide-react"
 
 declare global {
@@ -30,6 +33,8 @@ declare global {
     }
   }
 }
+
+const GlobeHero = dynamic(() => import("@/components/globe-hero"), { ssr: false })
 
 export default function StackFiLanding() {
   
@@ -55,6 +60,30 @@ export default function StackFiLanding() {
     { id: 3, x: 60, y: 20, delay: 2000 },
     { id: 4, x: 30, y: 70, delay: 1500 },
   ])
+
+  const [isDark, setIsDark] = useState(false)
+
+  const applyTheme = (dark: boolean) => {
+    if (typeof document === "undefined") return
+    const root = document.documentElement
+    if (dark) {
+      root.classList.add("dark")
+      localStorage.setItem("theme", "dark")
+    } else {
+      root.classList.remove("dark")
+      localStorage.setItem("theme", "light")
+    }
+    setIsDark(dark)
+  }
+
+  useEffect(() => {
+    const saved = typeof localStorage !== "undefined" ? localStorage.getItem("theme") : null
+    const prefersDark = typeof window !== "undefined" && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+    applyTheme(saved ? saved === "dark" : prefersDark)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const toggleTheme = () => applyTheme(!isDark)
   const peraWallet = new PeraWalletConnect()
   const connectAlgorandWallet = async () => {
     try {
@@ -127,8 +156,8 @@ export default function StackFiLanding() {
           setTimeout(() => {
             setDevicesFound([
               {
-                id: "esp-algofi-001",
-                name: "ESP AlgoFi Device",
+                id: "esp-WIDTH-001",
+                name: "ESP WIDTH Device",
                 type: "ESP32-S3",
                 signal: 92,
                 distance: "12m",
@@ -221,7 +250,11 @@ export default function StackFiLanding() {
   ]
 
   return (
-    <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
+    <>
+      <GlobeHero />
+
+      <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
+
       {showRewardNotification && (
         <div className="fixed top-20 right-4 z-50 animate-slide-in-right">
           <Card className="bg-gradient-to-r from-green-500/20 to-emerald-500/20 border-green-500/30 shadow-2xl backdrop-blur-sm">
@@ -253,7 +286,7 @@ export default function StackFiLanding() {
               </div>
               <h3 className="text-2xl font-bold mb-4 text-green-400 animate-pulse">Device Connected!</h3>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Your ESP AlgoFi device is now connected and sharing bandwidth. You're now eligible to earn ALGO!
+                Your WIDTH device is now connected and sharing bandwidth. You're now eligible to earn ALGO!
               </p>
               <div className="flex items-center justify-center space-x-2 text-green-400">
                 <Bitcoin className="w-5 h-5 animate-spin" />
@@ -419,7 +452,7 @@ export default function StackFiLanding() {
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center animate-pulse-glow">
               <Wifi className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="text-2xl font-bold gradient-text">AlgoFi</span>
+            <span className="text-2xl font-bold gradient-text">WIDTH</span>
           </div>
           <nav className="hidden md:flex items-center space-x-8">
             <a href="#how-it-works" className="text-muted-foreground hover:text-foreground transition-colors">
@@ -432,6 +465,17 @@ export default function StackFiLanding() {
               Stats
             </a>
           </nav>
+          {/* Theme toggle */}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={toggleTheme}
+            className="mr-3 bg-transparent"
+            aria-label="Toggle theme"
+            title={isDark ? "Switch to light" : "Switch to dark"}
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </Button>
           {walletConnected ? (
             <div className="flex items-center space-x-4">
               {deviceConnected && (
@@ -465,14 +509,16 @@ export default function StackFiLanding() {
               </Button>
             </div>
           ) : (
-            <Button
-              onClick={connectAlgorandWallet}
-              disabled={isConnecting}
-              className="animate-pulse-glow hover:scale-105 transition-transform"
-            >
-              <Wallet className="w-4 h-4 mr-2" />
-              {isConnecting ? "Connecting..." : "Connect Algorand Wallet"}
-            </Button>
+            <div className="flex items-center">
+              <Button
+                onClick={connectAlgorandWallet}
+                disabled={isConnecting}
+                className="animate-pulse-glow hover:scale-105 transition-transform"
+              >
+                <Wallet className="w-4 h-4 mr-2" />
+                {isConnecting ? "Connecting..." : "Connect Algorand Wallet"}
+              </Button>
+            </div>
           )}
         </div>
       </header>
@@ -492,7 +538,7 @@ export default function StackFiLanding() {
               <span className="text-primary animate-bounce">ALGO</span>
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-              Pioneer the future of decentralized physical infrastructure. AlgoFi leverages Algorand’s AVM smart contracts,
+              Pioneer the future of decentralized physical infrastructure. WIDTH leverages Algorand’s AVM smart contracts,
               instant finality, and low fees to power a bandwidth marketplace that pays you in ALGO.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -506,13 +552,13 @@ export default function StackFiLanding() {
                   <Button
                     size="lg"
                     onClick={() => {
-                      console.log("[v0] Connect AlgoFi Device button clicked - simplified handler")
+                      console.log("[v0] Connect WIDTH Device button clicked - simplified handler")
                       startDeviceConnection()
                     }}
                     className="text-lg px-8 py-6 animate-pulse-glow hover:scale-105 transition-transform bg-gradient-to-r from-primary to-[rgb(45,45,241)] hover:from-[rgb(45,45,241)] hover:to-primary active:scale-95"
                   >
                     <Router className="w-5 h-5 mr-2" />
-                    Connect AlgoFi Device
+                    Connect WIDTH Device
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 )
@@ -567,7 +613,7 @@ export default function StackFiLanding() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">Why Algorand?</h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              AlgoFi is built on Algorand for its Pure Proof of Stake security, scalable throughput, and AVM programmability with negligible fees.
+              WIDTH is built on Algorand for its Pure Proof of Stake security, scalable throughput, and AVM programmability with negligible fees.
             </p>
           </div>
 
@@ -615,7 +661,7 @@ export default function StackFiLanding() {
       <section id="how-it-works" className="py-16 px-4 bg-muted/30">
         <div className="container mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">How AlgoFi Works</h2>
+            <h2 className="text-4xl font-bold mb-4">How WIDTH Works</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Three simple steps to monetize your internet bandwidth and earn ALGO
             </p>
@@ -655,7 +701,7 @@ export default function StackFiLanding() {
       <section id="features" className="py-16 px-4">
         <div className="container mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Why Choose AlgoFi?</h2>
+            <h2 className="text-4xl font-bold mb-4">Why Choose WIDTH?</h2>
             <p className="text-xl text-muted-foreground">
               A DePIN protocol built on Algorand’s performant and sustainable foundation
             </p>
@@ -760,13 +806,13 @@ export default function StackFiLanding() {
                   size="lg"
                   variant="secondary"
                   onClick={() => {
-                    console.log("[v0] CTA Connect AlgoFi Device button clicked")
+                    console.log("[v0] CTA Connect WIDTH Device button clicked")
                     startDeviceConnection()
                   }}
                   className="text-lg px-8 py-6 hover:scale-105 transition-transform bg-gradient-to-r from-secondary to-[rgb(45,45,241)]/20 hover:from-[rgb(45,45,241)]/20 hover:to-secondary"
                 >
                   <Router className="w-5 h-5 mr-2" />
-                  Connect AlgoFi Device
+                  Connect WIDTH Device
                 </Button>
               )
             ) : (
@@ -798,7 +844,7 @@ export default function StackFiLanding() {
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center animate-pulse-glow">
                 <Wifi className="w-5 h-5 text-primary-foreground" />
               </div>
-              <span className="text-2xl font-bold">AlgoFi</span>
+              <span className="text-2xl font-bold">WIDTH</span>
             </div>
             <div className="flex space-x-6 text-sm opacity-80">
               <a href="#" className="hover:opacity-100 transition-opacity hover:scale-105 transition-transform">
@@ -816,10 +862,11 @@ export default function StackFiLanding() {
             </div>
           </div>
           <div className="mt-8 pt-8 border-t border-border/20 text-center text-sm opacity-60">
-            © 2024 AlgoFi. DePIN on Algorand. Earn ALGO by sharing bandwidth.
+            © 2024 WIDTH. DePIN on Algorand. Earn ALGO by sharing bandwidth.
           </div>
         </div>
       </footer>
     </div>
+    </>
   )
 }
