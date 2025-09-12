@@ -26,16 +26,16 @@ Traditional ISPs are <strong>centralized, expensive, and inflexible</strong>.
 
 <h2>✨ Features</h2>
 <ul>
-  <li>🔄 <strong>Peer-to-Peer Sharing</strong> – Users list unused bandwidth; buyers choose GB & duration.</li>
-  <li>💰 <strong>Instant ALGO Payments</strong> – Algorand smart contracts handle escrow & automated revenue splits.</li>
-  <li>📊 <strong>Dynamic Pricing</strong> – Costs adjust by usage, duration, and demand (surge pricing).</li>
-  <li>🔒 <strong>Secure & Compliant</strong> – PM-WANI inspired login, KYC integration, and user logs.</li>
-  <li>🎁 <strong>Incentives</strong> – Earn rewards via referrals, staking, and loyalty programs.</li>
+  <li> <strong>Peer-to-Peer Sharing</strong> – Users list unused bandwidth; buyers choose GB & duration.</li>
+  <li> <strong>Instant ALGO Payments</strong> – Algorand smart contracts handle escrow & automated revenue splits.</li>
+  <li> <strong>Dynamic Pricing</strong> – Costs adjust by usage, duration, and demand (surge pricing).</li>
+  <li> <strong>Secure & Compliant</strong> – PM-WANI inspired login, KYC integration, and user logs.</li>
+  <li> <strong>Incentives</strong> – Earn rewards via referrals, staking, and loyalty programs.</li>
 </ul>
 
 <hr />
 
-<h2>🏗️ Technical Architecture</h2>
+<h2> Technical Architecture</h2>
 <ul>
   <li><strong>Frontend (Web / Mobile App)</strong>
     <ul>
@@ -89,7 +89,7 @@ Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
 
 <hr />
 
-<h2>📈 Go-to-Market (GTM) Strategy</h2>
+<h2> Go-to-Market (GTM) Strategy</h2>
 <ol>
   <li><strong>Phase 1 – Pilot in India</strong>: Focus on campuses, IT hubs, and residential broadband users. Partner with ISPs.</li>
   <li><strong>Phase 2 – Growth</strong>: Referral programs, staking rewards, student outreach.</li>
@@ -98,7 +98,7 @@ Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
 
 <hr />
 
-<h2>⚖️ Legal & Compliance</h2>
+<h2> Legal & Compliance</h2>
 <img width="989" height="874" alt="image" src="https://github.com/user-attachments/assets/da76c157-3ef9-4e54-9efc-fc22cdcf0e4a" />
 
 <ul>
@@ -110,7 +110,7 @@ Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
 
 <hr />
 
-<h2>🛠️ Tech Stack</h2>
+<h2> Tech Stack</h2>
 <ul>
   <li><strong>Blockchain:</strong> Algorand (AVM Smart Contracts)</li>
   <li><strong>Frontend:</strong> React.js / Next.js</li>
@@ -121,17 +121,17 @@ Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
 
 <hr />
 
-<h2>📍 Roadmap</h2>
+<h2> Roadmap</h2>
 <ul>
-  <li>✅ MVP Development (Marketplace + ALGO payments)</li>
-  <li>🔄 Pilot Testing in Indian metro city (campus/IT hub)</li>
-  <li>🚀 Public Launch with ISP partnerships</li>
-  <li>🌍 Scale to nationwide PM-WANI hotspots & global expansion</li>
+  <li> MVP Development (Marketplace + ALGO payments)</li>
+  <li> Pilot Testing in Indian metro city (campus/IT hub)</li>
+  <li> Public Launch with ISP partnerships</li>
+  <li> Scale to nationwide PM-WANI hotspots & global expansion</li>
 </ul>
 
 <hr />
 
-<h2>👥 Contributors</h2>
+<h2> Contributors</h2>
 <ul>
   <li><strong>Rajdeep Singha</strong> – Founder & Developer</li>
   <li>(Add more team members here)</li>
@@ -139,5 +139,5 @@ Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
 
 <hr />
 
-<h2>📜 License</h2>
+<h2> License</h2>
 <p>This project is licensed under the <strong>MIT License</strong>.</p>
