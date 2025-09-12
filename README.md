@@ -67,6 +67,8 @@ Traditional ISPs are <strong>centralized, expensive, and inflexible</strong>.
 <hr />
 
 <h2>💸 Business Model</h2>
+<img width="702" height="663" alt="image" src="https://github.com/user-attachments/assets/d2e2960d-92aa-4ff2-b0af-c3e1a59eafb4" />
+
 <p>
 Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
 </p>
