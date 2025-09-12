@@ -133,7 +133,7 @@ Every transaction (e.g., <code>1 ALGO / GB</code>) is split among stakeholders:
 <h2> Contributors</h2>
 <ul>
   <li><strong>Rajdeep Singha</strong> – Founder & Developer</li>
-  <li>(Add more team members here)</li>
+  <li>Rudransh </li>
 </ul>
 
 <hr />
